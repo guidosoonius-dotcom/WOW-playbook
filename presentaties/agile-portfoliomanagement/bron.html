@@ -133,7 +133,7 @@ body.overzicht #overzicht { display: block; }
 .stroom-stap text { font-size: 15px; font-weight: 700; fill: var(--inkt); }
 
 /* 10 trechter */
-.bord { position: relative; height: 196px; background: var(--wit); border-radius: 24px; padding: 20px 20px 0; }
+.bord { position: relative; height: 296px; background: var(--wit); border-radius: 24px; padding: 20px 20px 0; }
 .bord .rail, .bord .gevuld { position: absolute; left: 50px; top: 35px; border-top: 5px solid var(--rand); border-radius: 3px; }
 .bord .rail { right: 50px; }
 .bord .gevuld { border-top-color: var(--blauw); width: 0; transition: width .7s cubic-bezier(.5,.1,.2,1); }
@@ -145,6 +145,23 @@ body.overzicht #overzicht { display: block; }
 .epic { position: absolute; top: 112px; width: 170px; transition: left .7s cubic-bezier(.5,.1,.2,1); background: var(--inkt); color: #fff; border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 24px rgb(0 43 82 / .25); }
 .epic small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--licht); }
 .epic b { display: block; font-size: 15px; margin-top: 2px; }
+.epic { top: 96px; width: 250px; padding: 12px 14px 14px; transition: left .7s cubic-bezier(.5,.1,.2,1), background .45s, color .45s, transform .45s, box-shadow .45s; }
+.epic[data-fase="0"] { background: #fff1b8; color: var(--inkt); transform: rotate(-2deg); }
+.epic[data-fase="0"] small { color: #8a6100; }
+.epic[data-fase="1"], .epic[data-fase="2"] { background: #fff; color: var(--inkt); box-shadow: 0 0 0 2px var(--blauw), 0 10px 24px rgb(0 43 82 / .18); }
+.epic[data-fase="3"] { background: #e6f0fa; color: var(--inkt); box-shadow: 0 0 0 2px var(--licht), 0 10px 24px rgb(0 43 82 / .18); }
+.epic[data-fase="1"] small, .epic[data-fase="2"] small, .epic[data-fase="3"] small { color: var(--blauw); }
+.e-inhoud { margin-top: 8px; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 5px; }
+.e-rij { display: flex; align-items: flex-start; gap: 7px; }
+.e-rij .ic { font-size: 15px; margin-top: 1px; color: var(--blauw); }
+.epic[data-fase="4"] .ic, .epic[data-fase="5"] .ic { color: var(--licht); }
+.e-klein { font-size: 11.5px; opacity: .75; }
+.e-balk { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 12px; font-weight: 600; }
+.e-balk i { display: block; height: 8px; border-radius: 4px; background: var(--blauw); width: var(--w); animation: groei .7s cubic-bezier(.5,.1,.3,1) both; transform-origin: left; }
+.e-pil { align-self: flex-start; background: var(--blauw); color: #fff; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.e-inhoud > svg { width: 100%; height: auto; display: block; }
+.stempel { position: absolute; right: -12px; top: -14px; color: #fff; font-weight: 800; font-size: 12px; padding: 5px 11px; border-radius: 999px; transform: rotate(6deg); display: none; }
+.stempel.aan { display: block; animation: an-pop .4s cubic-bezier(.2,1.6,.4,1); }
 .trechter-paneel { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
 .trechter-paneel p { font-size: 17px; line-height: 1.5; color: var(--inkt); margin-top: 6px; }
 .trechter-paneel .streep p { color: var(--grijs); font-size: 16px; }
@@ -152,11 +169,6 @@ body.overzicht #overzicht { display: block; }
 .toon-besluit .besluit { display: grid; }
 .toon-besluit .trechter-paneel { display: none; }
 
-/* 12 wsjf */
-.wsjf-balk { position: absolute; left: 0; right: 0; height: 64px; display: grid; grid-template-columns: 170px minmax(0, 1fr) 140px; gap: 16px; align-items: center; transition: transform .8s cubic-bezier(.5,.1,.2,1); }
-.wsjf-balk .b { height: 40px; border-radius: 8px; background: var(--blauw); transition: width .8s cubic-bezier(.5,.1,.2,1), background .5s; }
-.wsjf-balk b { font-size: 18px; }
-.wsjf-balk span { font-size: 16px; font-weight: 700; text-align: right; }
 
 /* 13 kaders */
 .zwerf { animation: zwerf 6s ease-in-out infinite alternate; }
@@ -502,7 +514,7 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
       <button class="kolom" data-naar="4"><span class="kn"><svg class="ic"><use href="#i-blok"/></svg></span><span class="kt">MVP</span></button>
       <button class="kolom" data-naar="5"><span class="kn"><svg class="ic"><use href="#i-vlag"/></svg></span><span class="kt">Besluit</span></button>
     </div>
-    <div class="epic"><small>Epic · voorbeeld</small><b>Roosterruil in een app</b></div>
+    <div class="epic" data-fase="0"><small class="e-tag">Idee</small><b>Roosterruil in een app</b><div class="e-inhoud"></div><span class="stempel"></span></div>
   </div>
   <div class="trechter-paneel wissel">
     <div class="kaart"><span class="label"><svg class="ic"><use href="#i-lijst"/></svg> Wat er gebeurt</span><p class="t-wat"></p></div>
@@ -522,7 +534,8 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
     <p class="t-uitkomst" style="font-size: 18px; line-height: 1.5; color: #e3ecf6">Kies doorgaan, bijsturen of stoppen.</p>
   </div>
   <aside class="notities">
-    <p>Klik door de zes stappen, of gebruik de pijltjes. Lees per stap de rechterkaart hardop: zo ging het traditioneel. Laat de zaal het verschil benoemen.</p>
+    <p>Klik door de zes stappen, of gebruik de pijltjes. Het voorbeeld groeit mee: van een geeltje met een idee, via de intake en de afweging, naar een hypothese, een pilot en een gemeten resultaat. De cijfers zijn een verzonnen voorbeeld.</p>
+    <p>Lees per stap de rechterkaart hardop: zo ging het traditioneel. Laat de zaal het verschil benoemen.</p>
     <p>Bij afwegen: projecten en epics gaan door dezelfde drie vragen. Bij het besluit: vraag de zaal wat ze zouden kiezen, en klik dan op stoppen. Stoppen is een geldige uitkomst, geen mislukking.</p>
   </aside>
 </section>
@@ -549,34 +562,6 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
   <aside class="notities">
     <p>Voor projectmanagers is dit een herkenbaar instrument in een andere vorm. Het is nog steeds een business case, maar dan als hypothese die je toetst, in plaats van een belofte die je vooraf vastlegt.</p>
     <p>In de gereedschapskist van het playbook staat een invulbare lean business case.</p>
-  </aside>
-</section>
-
-<!-- 12 · WSJF -->
-<section class="dia" data-hoofdstuk="3" data-stappen="3" data-haak="wsjf" data-titel="Prioriteren op waarde met WSJF">
-  <header class="diakop"><span class="hoofdstuk">3 · Agile portfoliomanagement</span><span class="nr"></span></header>
-  <h2>Prioriteren op waarde</h2>
-  <div class="kaart" data-stap="1" style="display: flex; align-items: center; gap: 22px; padding: 18px 26px">
-    <span class="label" style="flex: none">WSJF</span>
-    <span style="font-size: 22px; font-weight: 700">Kosten van uitstel</span>
-    <span style="font-size: 30px; font-weight: 800; color: var(--blauw)">÷</span>
-    <span style="font-size: 22px; font-weight: 700">Omvang</span>
-    <span style="font-size: 30px; font-weight: 800; color: var(--blauw)">=</span>
-    <span style="font-size: 22px; font-weight: 800; color: var(--titel)">Volgorde</span>
-    <span class="klein" style="margin-left: auto; max-width: 320px">Kosten van uitstel: waarde, tijdkritiek en risico en kansen samen.</span>
-  </div>
-  <div class="kaart vul" data-stap="2" style="position: relative; padding: 18px 26px">
-    <div class="label" style="margin-bottom: 6px"><span class="wsjf-kop">Gesorteerd op kosten van uitstel</span> · rekenvoorbeeld</div>
-    <div style="position: relative; height: 210px">
-      <div class="wsjf-balk" data-epic="a"><b>Epic A</b><div><div class="b"></div></div><span></span></div>
-      <div class="wsjf-balk" data-epic="b"><b>Epic B</b><div><div class="b"></div></div><span></span></div>
-      <div class="wsjf-balk" data-epic="c"><b>Epic C</b><div><div class="b"></div></div><span></span></div>
-    </div>
-    <p data-stap="3" style="display: flex; gap: 10px; align-items: center; font-size: 17px; margin-top: 8px"><span class="ikoon" style="margin: 0; width: 38px; height: 38px; font-size: 20px; background: #fbe9e7; color: var(--rood)"><svg class="ic"><use href="#i-lamp"/></svg></span><span><b>Epic B gaat voor:</b> minder waarde dan C, maar veel sneller klaar. Zo komt de waarde eerder bij de gebruiker.</span></p>
-  </div>
-  <aside class="notities">
-    <p>Stap 1: de formule. Stap 2: als je alleen naar waarde kijkt, staat Epic C bovenaan. Stap 3: deel door de omvang, en Epic B schuift naar voren: veel waarde voor weinig werk.</p>
-    <p>WSJF is geen rekenmachine die beslist. Het maakt het gesprek beter, omdat iedereen dezelfde vragen beantwoordt. In de gereedschapskist staat een WSJF-rekenhulp.</p>
   </aside>
 </section>
 
@@ -925,7 +910,7 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
     <div class="kaart auto-in" style="--t: .4s"><span class="ikoon"><svg class="ic"><use href="#i-grafiek"/></svg></span><span class="label">Bij een epic</span><h3>Lean business case</h3><p>De hypothese, de MVP en het besluit daarna.</p></div>
     <div class="kaart auto-in" style="--t: .55s"><span class="ikoon"><svg class="ic"><use href="#i-document"/></svg></span><span class="label">Bij een project · T1</span><h3>Project Opdracht Kaart</h3><p>Haalbaarheid, oplossing, impact, prioriteit en een eerste inschatting.</p></div>
     <div class="kaart auto-in" style="--t: .7s"><span class="ikoon"><svg class="ic"><use href="#i-kalender"/></svg></span><span class="label">Bij een project · T2</span><h3>Plan van Aanpak</h3><p>Scope, planning, governance, capaciteit, risico's en overdracht.</p></div>
-    <div class="kaart auto-in donker" style="--t: .85s"><span class="ikoon"><svg class="ic"><use href="#i-lagen"/></svg></span><span class="label">Bij het portfolio</span><h3 style="color: #fff">WSJF en portfoliokanban</h3><p>Prioriteren op waarde en zien waar elk initiatief staat.</p></div>
+    <div class="kaart auto-in donker" style="--t: .85s"><span class="ikoon"><svg class="ic"><use href="#i-lagen"/></svg></span><span class="label">Bij het portfolio</span><h3 style="color: #fff">Portfoliokanban</h3><p>Zien waar elk initiatief staat, van idee tot besluit.</p></div>
   </div>
   <aside class="notities">
     <p>Laat het playbook zien als er tijd is: Ondersteunen, dan Templates of Gereedschapskist. Alles werkt in de browser en wordt alleen lokaal bewaard.</p>
@@ -1074,9 +1059,29 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
     bij: 'De hypothese wordt aangepast en er komt een volgende MVP. Bijstellen op bewijs is geen falen.',
     stop: 'Het geld en de capaciteit gaan naar het volgende idee. Stoppen als bewijs of waarde ontbreekt, is een geldige uitkomst.'
   };
+
+  const ic = (n) => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+  const EPIC = [
+    { tag: 'Idee · voorbeeld', html: `<div class="e-rij">${ic('lamp')}<span>"Diensten ruilen gaat nu via WhatsApp en bellen met de planner."</span></div><div class="e-klein">Ingebracht door een teamleider schoonmaak</div>` },
+    { tag: 'Intake', html: [['Eigenaar: manager operatie'], ['Probleem: ruilen kost planners uren'], ['Doel: zelf ruilen, binnen de regels'], ['Waarde: globaal ingeschat']].map(([t]) => `<div class="e-rij">${ic('check')}<span>${t}</span></div>`).join('') },
+    { tag: 'Afwegen', html: [['Strategie', '92%'], ['Waarde', '74%'], ['Capaciteit', '58%']].map(([t, w]) => `<div class="e-balk"><span>${t}</span><i style="--w: ${w}"></i></div>`).join('') + `<span class="e-pil">Route 1 · vast team</span>` },
+    { tag: 'Lean business case', html: `<div class="e-rij">${ic('doel')}<span><b style="display: inline; font-size: 13px">Hypothese:</b> 30% minder belminuten bij planners, gemeten per week.</span></div><div class="e-rij">${ic('blok')}<span>MVP: ruilen in de app, in 2 regio's.</span></div>` },
+    { tag: "MVP · pilot in 2 regio's", html: `<svg viewBox="0 0 222 74" aria-hidden="true"><rect x="2" y="2" width="58" height="70" rx="10" fill="none" stroke="#8cc2f2" stroke-width="2.5"/><rect x="10" y="14" width="42" height="12" rx="3" fill="#8cc2f2"/><rect x="10" y="44" width="42" height="12" rx="3" fill="#fff"/><path d="M31 29v12M27 37l4 4 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="74" y="22" style="font: 700 12px var(--font); fill: #fff">8 weken</text><text x="74" y="40" style="font: 600 12px var(--font); fill: #c9d8ea">140 medewerkers</text><text x="74" y="58" style="font: 600 12px var(--font); fill: #c9d8ea">312 ruilen in de app</text></svg>` },
+    { tag: 'Besluit · gemeten', html: `<svg viewBox="0 0 222 78" aria-hidden="true"><path d="M0 8H222" stroke="#c9d8ea" stroke-width="1"/><path d="M0 56H222" stroke="#e86a5f" stroke-width="2" stroke-dasharray="5 4"/><text x="222" y="70" text-anchor="end" style="font: 700 11px var(--font); fill: #e86a5f">doel −30%</text>${[0, 8, 17, 24].map((v, k) => `<rect x="${8 + k * 40}" y="8" width="26" height="${4 + v * 1.6}" rx="3" fill="${k === 3 ? '#fff' : '#8cc2f2'}"/>`).join('')}<text x="8" y="74" style="font: 700 12px var(--font); fill: #fff">−24% belminuten</text></svg>` }
+  ];
+  const STEMPEL = { door: ['Doorgaan', '#1473c3'], bij: ['Bijsturen', '#8a6100'], stop: ['Gestopt', '#c8261b'] };
   haken.trechter = (d, s) => {
     const breed = 1136 / 6;
-    d.querySelector('.epic').style.left = Math.min(1136 - 190, Math.max(20, Math.round(20 + s * breed + breed / 2 - 85))) + 'px';
+    const e = d.querySelector('.epic');
+    e.style.left = Math.min(1136 - 268, Math.max(8, Math.round(20 + s * breed + breed / 2 - 125))) + 'px';
+    if (e.dataset.fase !== String(s) || !e.querySelector('.e-inhoud').innerHTML) {
+      e.dataset.fase = s;
+      e.querySelector('.e-tag').textContent = EPIC[s].tag;
+      const inh = e.querySelector('.e-inhoud');
+      inh.innerHTML = EPIC[s].html;
+      inh.classList.remove('wissel'); void inh.offsetWidth; inh.classList.add('wissel');
+    }
+    if (s < 5) { e.querySelector('.stempel').classList.remove('aan'); d.querySelectorAll('[data-keus]').forEach((x) => x.classList.remove('aan')); d.querySelector('.t-uitkomst').textContent = 'Kies doorgaan, bijsturen of stoppen.'; }
     d.querySelector('.gevuld').style.width = Math.round((s / 5) * (1136 - 100)) + 'px';
     d.querySelectorAll('.kolom').forEach((k, n) => k.classList.toggle('gedaan', n <= s));
     d.classList.toggle('toon-besluit', s === 5);
@@ -1095,26 +1100,11 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
     trechter.querySelectorAll('[data-keus]').forEach((x) => x.classList.toggle('aan', x === k));
     const p = trechter.querySelector('.t-uitkomst');
     p.textContent = UITKOMST[k.dataset.keus];
+    const st = trechter.querySelector('.stempel');
+    st.textContent = STEMPEL[k.dataset.keus][0]; st.style.background = STEMPEL[k.dataset.keus][1];
+    st.classList.remove('aan'); void st.offsetWidth; st.classList.add('aan');
     p.classList.remove('wissel'); void p.offsetWidth; p.classList.add('wissel');
   }));
-
-  // 12 · WSJF (rekenvoorbeeld)
-  const EPICS = { a: { kvu: 13, omvang: 8 }, b: { kvu: 8, omvang: 2 }, c: { kvu: 20, omvang: 13 } };
-  haken.wsjf = (d, s) => {
-    const opWsjf = s >= 3;
-    d.querySelector('.wsjf-kop').textContent = opWsjf ? 'Gesorteerd op WSJF' : 'Gesorteerd op kosten van uitstel';
-    const score = (k) => (opWsjf ? EPICS[k].kvu / EPICS[k].omvang : EPICS[k].kvu);
-    const volgorde = Object.keys(EPICS).sort((x, y) => score(y) - score(x));
-    const max = Math.max(...Object.keys(EPICS).map(score));
-    d.querySelectorAll('.wsjf-balk').forEach((b) => {
-      const k = b.dataset.epic;
-      b.style.transform = `translateY(${volgorde.indexOf(k) * 72}px)`;
-      const balk = b.querySelector('.b');
-      balk.style.width = (score(k) / max) * 100 + '%';
-      balk.style.background = opWsjf && volgorde[0] === k ? '#c8261b' : '#1473c3';
-      b.querySelector('span').textContent = opWsjf ? `${EPICS[k].kvu} ÷ ${EPICS[k].omvang} = ${score(k).toFixed(1).replace('.', ',')}` : `${EPICS[k].kvu}`;
-    });
-  };
 
   // 15 · Budget
   const budget = document.querySelector('[data-haak="budget"]');
@@ -1151,7 +1141,7 @@ tr:last-child th, tr:last-child td { border-bottom: 0; }
   const VERGELIJK = [
     { ic: 'euro', naam: 'Financiering', trad: 'Een budget per project, vooraf vastgelegd voor een vaste scope.', agile: 'Budget voor stabiele capaciteit per waardestroom. Projectbudget blijft bestaan voor tijdelijke opgaven.', bron: 'Playbook · Sturen en financieren' },
     { ic: 'kalender', naam: 'Planning', trad: 'Een volledig plan vooraf, met mijlpalen tot aan de oplevering.', agile: 'Elk kwartaal samen plannen, elke twee weken opleveren en bijsturen.', bron: 'Playbook · Ritme en PI-planning' },
-    { ic: 'lijst', naam: 'Prioriteren', trad: 'Per project, vaak eens per jaar in de jaarplanning.', agile: 'Eén portfolio, doorlopend, op waarde. Epics en projecten worden samen afgewogen.', bron: 'Playbook · Portfolio en routes, WSJF' },
+    { ic: 'lijst', naam: 'Prioriteren', trad: 'Per project, vaak eens per jaar in de jaarplanning.', agile: 'Eén portfolio, doorlopend, op waarde. Epics en projecten worden samen afgewogen.', bron: 'Playbook · Portfolio en routes' },
     { ic: 'kompas', naam: 'Sturing', trad: 'Een stuurgroep per project stuurt op tijd, geld en scope.', agile: 'Het portfolio stuurt op uitkomsten en kaders, teams beslissen binnen die kaders. Projecten houden hun stuurgroep.', bron: 'Playbook · Wie beslist wat? en Kaders' },
     { ic: 'doel', naam: 'Succes', trad: 'Op tijd, binnen budget en volgens scope opgeleverd.', agile: 'Aantoonbare waarde voor gebruikers. Opleveren is niet hetzelfde als waarde realiseren.', bron: 'Playbook · Uitgangspunt 1' },
     { ic: 'team', naam: 'Teams', trad: 'Tijdelijk, rond het project. Na de oplevering vallen ze uit elkaar.', agile: 'Vaste teams bij hun product. Het werk gaat naar het team, niet andersom.', bron: 'Playbook · Teams en teaminrichting' },
